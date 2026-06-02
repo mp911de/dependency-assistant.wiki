@@ -1,0 +1,19 @@
+Dependency Assistant is an IntelliJ IDEA plugin that helps developers upgrade dependencies from the editor. It supports dependency updates in Maven, Gradle, GitHub Actions, NPM, Antora, Maven Wrapper, and Gradle Wrapper projects.
+
+The plugin resolves available releases from the relevant repositories, registries, and release feeds, then lets you review and apply selected updates.
+
+See https://github.com/mp911de/dependency-assistant[github.com/mp911de/dependency-assistant] for details.
+
+== Supported Versions
+
+Dependency Assistant 0.5 is the actively developed version.
+
+The plugin targets IntelliJ IDEA 2025.3 and requires JDK 21 for building from source.
+
+== Release Notes
+
+See the following release notes for upgrade instructions and _new and noteworthy_ features:
+
+* link:Dependency-Assistant-0.5.0-Release-Notes[0.5.0]
+
+
