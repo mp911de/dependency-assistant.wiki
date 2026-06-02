@@ -14,6 +14,6 @@ The plugin targets IntelliJ IDEA 2025.3 and requires JDK 21 for building from so
 
 See the following release notes for upgrade instructions and _new and noteworthy_ features:
 
-* link:releasenotes/Dependency-Assistant-0.5-Release-Notes[0.5.0]
+* link:Dependency-Assistant-0.5-Release-Notes[0.5.0]
 
 
