@@ -1,13 +1,13 @@
-# Pages
+= Pages
 
 https://github.com/mp911de/dependency-assistant/wiki[**Home**]
 
-## Release Notes
+== Release Notes
 
-link:Dependency-Assistant-0.5-Release-Notes[**0.5 (preview)**]
+link:releasenotes/Dependency-Assistant-0.5-Release-Notes[**0.5 (preview)**]
 
-## Development Process
+== Development Process
 
 link:Build-Status[**Build Status**]
 
-link:GitHub-Issues[**GitHub Issues**]
+link:devprocess/GitHub-Issues[**GitHub Issues**]

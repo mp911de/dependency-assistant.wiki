@@ -10,14 +10,10 @@ The main visible change is the new menu entry under menu:Tools[Dependency Assist
 
 If you build the plugin from source, use JDK 21.
 
-
-
 == New and Noteworthy
 
 TIP: Dependency Assistant needs release metadata before it can show upgrade suggestions.
 Use menu:Tools[Dependency Assistant > Refresh Dependency Release Metadata] if the cache is empty or stale.
-
-
 
 === Additional Dependency Files
 
@@ -40,9 +36,8 @@ antora-playbook.yml
 gradle/wrapper/gradle-wrapper.properties
 ----
 
-The same basic editor workflow is used where possible: completion, upgrade highlighting, gutter markers, release documentation, and selective updates.
-
-
+The same basic editor workflow is used where possible: completion, upgrade highlighting, release documentation, and selective updates.
+Some integrations also provide gutter markers.
 
 === Gradle Support
 
@@ -74,8 +69,6 @@ spring-core = { module = "org.springframework:spring-core", version.ref = "sprin
 
 Gradle rich versions, version ranges, map-style declarations, and multiple TOML catalogs are handled for the common cases.
 
-
-
 === GitHub Actions Support
 
 GitHub Actions workflow files are now scanned for `uses:` declarations.
@@ -89,8 +82,6 @@ steps:
 ----
 
 Completion, highlighting, and update actions are available when the workflow declaration can be mapped to a repository and ref.
-
-
 
 === NPM Support
 
@@ -109,12 +100,10 @@ Semver expressions and Git references are supported.
 }
 ----
 
-
-
 === Antora Support
 
 Antora playbooks are now scanned for content source declarations.
-Bundle URLs and branch references can be completed, highlighted, and updated where the declaration is understood.
+Bundle URLs and branch references participate in completion, highlighting, and update support where the declaration is understood.
 
 [source,yaml]
 ----
@@ -123,8 +112,6 @@ content:
     - url: https://github.com/example/project-docs.git
       branches: v1.0.0
 ----
-
-
 
 === Maven Improvements
 
@@ -142,8 +129,6 @@ Property resolution has been refined, including Maven properties and profile-spe
 
 Maven repository credentials declared in `settings.xml` can be used when they can be resolved by the active Maven installation.
 
-
-
 === Wrapper Files
 
 Maven Wrapper and Gradle Wrapper files now have dedicated support.
@@ -157,14 +142,10 @@ distributionSha256Sum=...
 
 Wrapper inspections also flag plaintext credentials in URLs.
 
-
-
 === Release Metadata Cache
 
 Dependency Assistant now tracks release metadata age and reports when cached data is missing or stale.
 The refresh action can be used without starting a full update flow.
-
-
 
 === Fixes
 
@@ -177,8 +158,6 @@ This release also includes a number of fixes:
 * GitHub account resolution now observes IntelliJ trusted-project checks.
 * Schemed package specifiers are no longer accepted as Git shorthand.
 * Plugin validation and resource bundle issues have been addressed.
-
-
 
 === Dependency Upgrades
 
