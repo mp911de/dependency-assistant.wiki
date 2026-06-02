@@ -12,6 +12,4 @@ link:Build-Status[**Build Status**]
 
 link:Working-with-the-Code[**Working with the Code**]
 
-link:GitHub-Actions[**GitHub Actions**]
-
 link:GitHub-Issues[**GitHub Issues**]
