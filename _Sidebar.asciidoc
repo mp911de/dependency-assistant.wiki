@@ -10,6 +10,4 @@ link:Dependency-Assistant-0.5-Release-Notes[**0.5 (preview)**]
 
 link:Build-Status[**Build Status**]
 
-link:Working-with-the-Code[**Working with the Code**]
-
 link:GitHub-Issues[**GitHub Issues**]
