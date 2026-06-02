@@ -1,0 +1,6 @@
+|===
+| Branch | Snapshot Build | CodeQL
+
+h| `main`
+a| image::https://github.com/mp911de/dependency-assistant/actions/workflows/build.yml/badge.svg?branch=main[link=https://github.com/mp911de/dependency-assistant/actions/workflows/build.yml?query=branch%3Amain]
+a| image::https://github.com/mp911de/dependency-assistant/actions/workflows/codeql.yml/badge.svg?branch=main[link=https://github.com/mp911de/dependency-assistant/actions/workflows/codeql.yml?query=branch%3Amain]
