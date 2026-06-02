@@ -1,0 +1,86 @@
+Dependency Assistant uses GitHub for tracking issues and pull requests.
+
+== Issue Titles
+
+Issue titles are very important since they are used when release notes are generated.
+We try to use a consistent style for issue titles.
+The form that an issue title should take depends on the type of issue.
+The following guidelines apply to both issues and pull requests.
+If necessary, the title of an issue or pull request should be updated to meet these guidelines as part of working on it.
+
+=== Bugs including regressions and blockers
+
+The title should describe the problem, rather than the solution.
+This will hopefully make it easier for a user to find an issue when they're looking to see if their problem has already been fixed or reported.
+
+=== Enhancements
+
+The title should describe the new functionality that has been added.
+
+=== Dependency Upgrades
+
+The title should describe the project and the new version, for example "Upgrade to Gradle 9.4.1".
+
+=== Tasks
+
+Tasks are less important as they're internal.
+The title should describe the work that needs to be done.
+
+=== Questions
+
+If questions arrive, add the `for: stackoverflow` label and close the issue with the following comment:
+
+----
+Thanks for getting in touch, but it feels like this is a question that would be better suited to [Stack Overflow](https://stackoverflow.com/). As mentioned in [the guidelines for contributing](https://github.com/mp911de/dependency-assistant/blob/master/CONTRIBUTING.adoc#using-github-issues), we prefer to use GitHub issues only for bugs and enhancements. Feel free to update this issue with a link to the re-posted question (so that
+other people can find it) or add some more details if you feel this is a genuine bug.
+----
+
+=== Editing Issues
+
+We often edit issues for users to improve them.
+This is worthwhile, even if the issue is being closed.
+
+Edits might be for for grammar or spelling (we have many non-native English speakers in our community).
+We also often need to improve markup.
+For such edits, the following comment can be added:
+
+----
+I've edited your comment to improve the formatting. You might want to check out this [Mastering Markdown guide](https://guides.github.com/features/mastering-markdown/) for future reference.
+----
+
+=== Labels
+
+We use issue labels extensively for triaged issues.
+Our labels are divided into four categories:
+
+==== Status
+- `waiting-for-triage`: On new issues/PRs so they can be addressed by the team.
+- `waiting-for-feedback`: Used on issues/PRs when a team member asks for additional information from the requester.
+- `feedback-provided`: Added once necessary feedback is provided by the requester.
+- `feedback-reminder`: Added if feedback is not provided within 7 days. If no feedback is provided within 2 weeks, the issue is closed.
+- `blocked`: Used on issues/PRs that are dependent on other issues being done.
+- `declined`: Used on PRs that cannot be merged.
+- `duplicate`: Used on issues/PRs if a similar issue/PR is open.
+- `invalid`: Used on issues that are not reproducible.
+- `on-hold`: Used on issues/PRs that shouldn't be done now and need some more thought.
+- `ideal-for-contribution`: Used for issues that are suitable for PRs.
+
+==== For
+
+- `external-project`: Added on issues that correspond to a different project and should be raised there.
+- `stackoverflow`: Added on issues that are questions and not bug reports or enhancement requests.
+- `team-attention`: Added on issues to gather input from other team members.
+
+==== Type
+
+- `bug`: Added on issues/PRs that demonstrate incorrect/unexpected behavior.
+- `task`: Added on issues that do not affect user-facing behavior. These are usually internal changes.
+- `documentation`: Added on issues/PRs that add documentation or fix existing docs.
+- `enhancement`: Added on issues/PRs that improve existing functionality.
+- `regression`: Added on issues/PRs that indicate breaking functionality in a previous release.
+- `blocker`: Added on issues/PRs that block the next release.
+- `dependency-upgrade`: Added on issues/PRs that involve upgrading to a new version for a dependency.
+
+==== Functional Area
+
+`in: …` indicates what chunk of work the issue/PR is related to and help grouping/prioritization of issues. Every feature release tends to have a different set of themes.

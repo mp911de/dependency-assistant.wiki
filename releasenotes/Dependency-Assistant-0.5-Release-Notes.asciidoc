@@ -1,0 +1,198 @@
+:project: Dependency Assistant
+:github: https://github.com/mp911de/dependency-assistant
+
+== Upgrading from Dependency Assistant 0.5.0-M2
+
+Dependency Assistant 0.5 expands the plugin from Maven-focused dependency updates to several common dependency declaration formats.
+
+No manual migration should be required for existing Maven usage.
+The main visible change is the new menu entry under menu:Tools[Dependency Assistant > Update Dependencies].
+
+If you build the plugin from source, use JDK 21.
+
+
+
+== New and Noteworthy
+
+TIP: Dependency Assistant needs release metadata before it can show upgrade suggestions.
+Use menu:Tools[Dependency Assistant > Refresh Dependency Release Metadata] if the cache is empty or stale.
+
+
+
+=== Additional Dependency Files
+
+Dependency Assistant now scans more than `pom.xml`.
+The supported inputs include Maven, Gradle, GitHub Actions, NPM, Antora, Maven Wrapper, and Gradle Wrapper files.
+
+[source,text]
+----
+pom.xml
+.mvn/wrapper/maven-wrapper.properties
+build.gradle
+build.gradle.kts
+settings.gradle
+settings.gradle.kts
+gradle.properties
+gradle/libs.versions.toml
+.github/workflows/*.yml
+package.json
+antora-playbook.yml
+gradle/wrapper/gradle-wrapper.properties
+----
+
+The same basic editor workflow is used where possible: completion, upgrade highlighting, gutter markers, release documentation, and selective updates.
+
+
+
+=== Gradle Support
+
+Gradle Kotlin DSL, Groovy DSL, settings files, properties, plugins, dependencies, and version catalogs are now supported.
+
+For example, Dependency Assistant can inspect dependency and plugin versions declared directly in a build file:
+
+[source,kotlin]
+----
+plugins {
+	id("org.springframework.boot") version "3.4.4"
+}
+
+dependencies {
+	implementation("org.springframework:spring-core:6.2.5")
+}
+----
+
+Version catalog declarations are also supported, including references through `version.ref`:
+
+[source,toml]
+----
+[versions]
+spring = "6.2.5"
+
+[libraries]
+spring-core = { module = "org.springframework:spring-core", version.ref = "spring" }
+----
+
+Gradle rich versions, version ranges, map-style declarations, and multiple TOML catalogs are handled for the common cases.
+
+
+
+=== GitHub Actions Support
+
+GitHub Actions workflow files are now scanned for `uses:` declarations.
+Release lookup uses GitHub releases and Git tags.
+
+[source,yaml]
+----
+steps:
+  - uses: actions/checkout@v4
+  - uses: gradle/actions/setup-gradle@v5
+----
+
+Completion, highlighting, and update actions are available when the workflow declaration can be mapped to a repository and ref.
+
+
+
+=== NPM Support
+
+`package.json` dependencies are now scanned and resolved against npmjs.
+Semver expressions and Git references are supported.
+
+[source,json]
+----
+{
+  "dependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}
+----
+
+
+
+=== Antora Support
+
+Antora playbooks are now scanned for content source declarations.
+Bundle URLs and branch references can be completed, highlighted, and updated where the declaration is understood.
+
+[source,yaml]
+----
+content:
+  sources:
+    - url: https://github.com/example/project-docs.git
+      branches: v1.0.0
+----
+
+
+
+=== Maven Improvements
+
+Maven support now includes `extensions.xml`.
+Property resolution has been refined, including Maven properties and profile-specific properties.
+
+[source,xml]
+----
+<extension>
+	<groupId>io.takari.maven</groupId>
+	<artifactId>takari-smart-builder</artifactId>
+	<version>0.6.1</version>
+</extension>
+----
+
+Maven repository credentials declared in `settings.xml` can be used when they can be resolved by the active Maven installation.
+
+
+
+=== Wrapper Files
+
+Maven Wrapper and Gradle Wrapper files now have dedicated support.
+The plugin can inspect wrapper URLs, suggest canonical URL fixes, and compute SHA-256 checksums.
+
+[source,properties]
+----
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.4.1-bin.zip
+distributionSha256Sum=...
+----
+
+Wrapper inspections also flag plaintext credentials in URLs.
+
+
+
+=== Release Metadata Cache
+
+Dependency Assistant now tracks release metadata age and reports when cached data is missing or stale.
+The refresh action can be used without starting a full update flow.
+
+
+
+=== Fixes
+
+This release also includes a number of fixes:
+
+* Maven property-backed updates now write to the property declaration.
+* Maven completion has been corrected.
+* TOML parsing and Gradle map-style version lookup have been fixed.
+* GitHub completion now renders correctly around comments.
+* GitHub account resolution now observes IntelliJ trusted-project checks.
+* Schemed package specifiers are no longer accepted as Git shorthand.
+* Plugin validation and resource bundle issues have been addressed.
+
+
+
+=== Dependency Upgrades
+
+The build now uses Gradle 9.4.1 and a JDK 21 toolchain.
+
+Additional IntelliJ Platform integration dependencies have been added for optional ecosystem support:
+
+* Gradle
+* Kotlin
+* Groovy
+* TOML
+* YAML
+* GitHub
+* Git
+* JSON
+
+CodeQL scanning, ArchUnit architecture checks, formatter configuration, pinned GitHub Actions, and CI build report capture have also been added.
