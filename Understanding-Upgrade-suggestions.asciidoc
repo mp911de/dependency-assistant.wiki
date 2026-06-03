@@ -1,0 +1,247 @@
+When Dependency Assistant finds a newer version for a dependency, it does not just point at the newest number it can see.
+It groups the available versions into a few upgrade types, recommends one of them as the default, and keeps the others available so you can choose how much change you want to take on.
+
+This page explains the upgrade types, how the plugin decides which one to recommend, and what to expect for stable, snapshot, and preview dependencies.
+
+== Version terms
+
+The plugin distinguishes three kinds of versions:
+
+`release`::
+A general-availability version that is meant for production use. Examples:
+`3.9.9`, `6.0.0`, `2025.0.1`.
+
+`preview`::
+A milestone or release candidate published ahead of a final release. Examples:
+`6.1.0-M1`, `6.0.0-RC1`.
+
+`snapshot`::
+An in-development build that changes over time. Example: `6.0.0-SNAPSHOT`.
+
+A version number is read as `major.minor.patch`.
+A `patch` update stays inside the same `major.minor` line, a `minor` update stays inside the same `major` line, and a `major` update crosses to a new major line.
+Release-train versions (such as `2025.0.1`) are grouped by their train name instead of a numeric major.
+
+== Upgrade strategies
+
+For any dependency, the plugin can offer up to these upgrade types:
+
+[cols="1,3",options="header"]
+|===
+| Type | What it moves you to
+
+| Release
+| A general-availability version that matches the snapshot or preview you are currently on, for example `3.9.6-SNAPSHOT` to `3.9.6`. Only offered when your current version is a snapshot or preview.
+
+| Patch
+| The newest release in the same major and minor line, for example `3.9.6` to `3.9.9`. This is the smallest, lowest-risk step.
+
+| Minor
+| The newest release in the same major line but a higher minor, for example
+`1.0.0` to `1.5.0`.
+
+| Major
+| The newest release in a higher major line, for example `1.0.0` to `3.0.0`.
+This is usually the largest step and the most likely to require code changes.
+
+| Preview
+| The newest milestone or release candidate that is newer than your current version. Only offered when you are already on a preview or snapshot.
+
+|===
+
+Preview and snapshot versions are never the target of a patch, minor, or major suggestion.
+Those steps always move you to a stable release.
+
+== How the plugin picks the recommended upgrade
+
+When more than one upgrade type applies, the plugin highlights one of them as the recommended default with a priority from highest to lowest:
+
+. Release
+. Preview
+. Patch
+. Minor
+. Major
+
+The remaining upgrade types stay available as alternatives, so you can always step further than the recommended default if you want to.
+
+The priority reflects a simple idea: settle your current version before moving it further.
+
+* If you are on a snapshot or preview, the plugin first recommends finalizing it to the matching stable release.
+* If there is no finalization to make, it recommends the smallest stable step it can: a patch over a minor, and a minor over a major.
+
+Preview suggestions stay out of your way on stable dependencies.
+If your current version is a stable release, the plugin does not suggest moving to a milestone or release candidate.
+Preview targets appear only when you are already on a preview or snapshot.
+
+== Examples
+
+In each example, the block is the full set of versions the plugin knows about, with the current version marked.
+The plugin offers far fewer release upgrades than it sees versions.
+
+=== Service releases
+
+Service releases are bugfix versions inside the same major and minor line.
+When one is available, a patch upgrade is the recommended default.
+
+==== A patch alongside larger steps
+
+Available versions, current `3.9.6`:
+
+[source,text]
+----
+Major ->  4.0.0
+Minor ->  3.11.0
+          3.10.0
+Patch ->  3.9.9
+          3.9.8
+          3.9.7
+          3.9.6   <- (current)
+          3.9.5
+          3.9.0-M1
+----
+
+From a used version `3.9.6` the upgrade suggestions are:
+
+* Patch upgrade to `3.9.9`. Intermediate releases are skipped to ensure upgrading to the most recent bugfix release with minimal risk.
+* Minor upgrade to `3.11.0`. When upgrading to a newer minor release, picking the most recent one.
+* Major upgrade to `4.0.0`
+
+==== Only service releases newer
+
+Available versions, current `3.9.6`:
+
+[source,text]
+----
+Patch ->  3.9.9
+          3.9.8
+          3.9.7
+          3.9.6   <- (current)
+          3.9.5
+          3.9.0
+----
+
+From `3.9.6`, the only suggestion is a patch upgrade to `3.9.9`.
+No higher minor or major line is published.
+
+=== Minor upgrades
+
+A minor upgrade moves to a newer minor within the same major line.
+It becomes the recommended default once you are already on the newest service release in  your line, so no patch step remains.
+
+==== Minor recommended, major still available
+
+Available versions, current `3.9.9`:
+
+[source,text]
+----
+Major ->  4.1.0
+          4.0.0
+Minor ->  3.11.0
+          3.10.0
+          3.9.9   <- (current)
+          3.9.8
+          3.9.0
+----
+
+From a used version `3.9.9` the upgrade suggestions are:
+
+* Minor upgrade to `3.11.0`. There is no newer `3.9.x` release, so the smallest available step is a newer minor.
+* Major upgrade to `4.1.0`.
+
+==== Only a minor step
+
+Available versions, current `3.9.9`:
+
+[source,text]
+----
+Minor ->  3.11.0
+          3.10.0
+          3.9.9   <- (current)
+          3.9.8
+          3.9.5
+----
+
+From `3.9.9`, the only suggestion is a minor upgrade to `3.11.0`.
+There is no newer service release in the `3.9` line and no newer major line.
+
+=== Major upgrades
+
+A major upgrade crosses to a new major line.
+It is the recommended default only when no newer patch or minor exists in your current line.
+
+==== Major is the only step
+
+Available versions, current `3.11.0`:
+
+[source,text]
+----
+Major ->  4.1.0
+          4.0.0
+          3.11.0   <- (current)
+          3.10.0
+          3.9.9
+----
+
+From `3.11.0`, the only suggestion is a major upgrade to `4.1.0`.
+You are already on the newest version of major line `3`.
+
+==== A milestone for the next major is ignored
+
+Available versions, current `3.11.0`:
+
+[source,text]
+----
+          5.0.0-M1
+Major ->  4.1.0
+          4.0.0
+          3.11.0   <- (current)
+          3.10.0
+----
+
+From `3.11.0`, the only suggestion is a major upgrade to `4.1.0`. `5.0.0-M1` is a milestone, and because your current version is a stable release, the plugin never moves you onto a preview.
+
+=== Preview versions
+
+When your current version is a preview (milestone or release candidate) or a snapshot, the plugin can finalize it to a stable release and follow newer previews.
+Finalizing with a release upgrade is the recommended default.
+
+==== Snapshot finalizes to its release
+
+Available versions, current `3.9.6-SNAPSHOT`:
+
+[source,text]
+----
+Minor ->    3.10.0
+Patch ->    3.9.9
+            3.9.7
+Release ->  3.9.6
+            3.9.6-SNAPSHOT   <- (current)
+            3.9.5
+----
+
+From a used snapshot `3.9.6-SNAPSHOT` the upgrade suggestions are:
+
+* Release upgrade to `3.9.6`, finalizing the snapshot to its matching stable release. This is the recommended default.
+* Patch upgrade to `3.9.9`, the newest bugfix in the same line.
+* Minor upgrade to `3.10.0`.
+
+==== Milestone sees a newer preview and its release
+
+Available versions, current `6.0.0-M1`:
+
+[source,text]
+----
+Preview ->  6.1.0-M1
+Release ->  6.0.0
+            6.0.0-RC1
+            6.0.0-M2
+            6.0.0-M1   <- (current)
+            5.9.0
+----
+
+From a used milestone `6.0.0-M1` the upgrade suggestions are:
+
+* Release upgrade to `6.0.0`, finalizing the milestone to its final release. This is the recommended default.
+* Preview upgrade to `6.1.0-M1`, the newest milestone if you want to keep following the preview line.
+
+The patch boundary also lands on `6.0.0`, the same finalized release.
