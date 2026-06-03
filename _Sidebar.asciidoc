@@ -4,6 +4,8 @@ https://github.com/mp911de/dependency-assistant/wiki[**Home**]
 
 link:Version-syntax-support[**Version Syntax**]
 
+link:Understanding-Upgrade-suggestions[**Understanding Upgrade suggestions**]
+
 == Release Notes
 
 link:Dependency-Assistant-0.5-Release-Notes[**0.5 (preview)**]
