@@ -1,0 +1,147 @@
+= Version Syntax Support
+
+Dependency Assistant needs a concrete version before it can compare releases and offer updates.
+
+The shared version model covers roughly 80 to 90 percent of commonly used dependency version schemes.
+This includes numeric releases, SemVer-like, pre-releases, milestones and service releases, snapshots, `v`-prefixed tags, and named release trains.
+
+The model is intentionally narrower than each package manager. Format-specific parsers may preserve Gradle or npm syntax around a concrete version, but release comparison is based on the parsed version anchor.
+
+== Numeric versions
+
+Numeric versions use one or more dot-separated integer components:
+
+----
+N[.N]...
+----
+
+Typical examples include:
+
+----
+1
+1.0
+1.2.3
+1.9.25.1
+2025.0.0
+----
+
+Missing trailing numeric components compare as zero. For example, `1.0`,
+`1.0.0`, and `1.0.0.0` have the same base version.
+
+== Qualified versions
+
+A numeric version can have a qualifier separated with `-` or `.`:
+
+----
+N[.N]...[.-]qualifier[.N]...
+----
+
+Common examples include:
+
+----
+1.2.3-SNAPSHOT
+1.2.3.BUILD-SNAPSHOT
+1.2.3-M1
+1.2.3.RC1
+1.2.3-rc.1
+1.2.3-beta.2
+1.2.3.Final
+1.2.3.RELEASE
+1.2.3-SR1
+----
+
+The following qualifier families receive specific handling:
+
+[cols="1,2"]
+|===
+| Family | Examples
+
+| Preview
+| `dev`, `nightly`, `canary`, `experimental`, `alpha`, `a`, `beta`, `b`, `pre`, `preview`, `next`, `M1`, `0`, `0.3.7`
+
+| Release candidate
+| `RC1`, `rc.1`, `CR1`
+
+| Snapshot
+| `SNAPSHOT`, `BUILD-SNAPSHOT`
+
+| Release
+| no qualifier, `RELEASE`, `Final`
+
+| Service release
+| `SR1`
+|===
+
+Known preview versions sort before snapshots. Snapshots sort before releases.
+Service releases sort after the matching release.
+
+Unknown qualifiers can still parse. They are compared as generic qualifier text and may not be classified as preview, release candidate, snapshot, release, or service release.
+
+== Build metadata
+
+Build metadata after `+` is accepted on semantic versions:
+
+----
+N[.N]...[-qualifier][+metadata]
+----
+
+Examples:
+
+----
+1.0.0+build.42
+1.0.0-alpha.1+sha.abc1234
+----
+
+Metadata is preserved in the displayed version string, but it does not affect
+comparison. For comparison, `1.0.0+build.42` is the same as `1.0.0`.
+
+== Prefixed tags
+
+A leading `v` before a numeric version is accepted and preserved:
+
+----
+vN[.N]...[-qualifier]
+----
+
+Examples:
+
+----
+v1.2.3
+v1.0.0-beta.1
+v2026.4.0-rc.1
+----
+
+Prefixed and unprefixed forms compare by the inner numeric version.
+For example, `v1.2.3` compares the same as `1.2.3`.
+
+== Release trains
+
+Release-train versions use a train name and a suffix:
+
+----
+train-suffix
+----
+
+Examples:
+
+----
+Aluminium-M1
+Bismuth-SR1
+Neumann-RELEASE
+----
+
+The train name must start with a letter.
+The first hyphen separates the train name from the suffix.
+The suffix uses the same qualifier handling as semantic versions.
+
+Release trains compare within the same train by suffix.
+Different train names are ordered lexically, not by a project release calendar.
+
+== Limitations
+
+Dependency Assistant does not implement the full Maven `ComparableVersion` grammar, the full npm SemVer range grammar, Gradle dynamic version resolution, Debian or RPM epoch and tilde semantics, or calendar-version semantics.
+
+Branch names, bare commit SHAs, channel names, and tags without numeric content are not artifact versions unless a resolver maps them to a concrete version.
+
+Some unusual strings can parse through the generic qualifier fallback.
+In that case, ordering is best-effort and based on the shared qualifier rules, not on ecosystem-specific rules.
