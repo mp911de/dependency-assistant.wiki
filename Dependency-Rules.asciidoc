@@ -1,0 +1,176 @@
+Dependency rules are declared in a `dependencyfile.json` descriptor.
+The plugin locates the descriptor through an ordered lookup:
+
+* the project root
+* `.idea/`
+
+For trusted projects only, the lookup also includes:
+
+* the parent directory of the project root
+* the user home directory
+
+The first descriptor found is used.
+
+NOTE: The presence of `dependencyfile.json` enables (semantic) version-based upgrade suggestions in addition to the rules declared in the descriptor.
+You can therefore place an otherwise empty `dependencyfile.json` in the project root to enable upgrade suggestions.
+Patch, or service-release, upgrades are suggested when the project version itself is a service release, such as `x.y.1`.
+Minor upgrades are suggested only when the project version itself is a minor version, such as `x.1.0`.
+
+The descriptor uses a JSON format with rules declared under `artifacts` or `branches`, as shown in the following example:
+
+[source,json]
+----
+{
+  "artifacts": {
+    "org.springframework:*": { "name": "Spring Framework", "generation": "7.0.x" },
+    "org.junit:*": "5.13"
+  },
+  "branches": {
+    "3.5.x": {
+      "artifacts": { "org.springframework:*": "6.2.x" }
+    },
+    "2.*.x": {
+      "upgrades": ["patch", "minor"],
+      "artifacts": { "org.springframework:*": "5.3.x" }
+    }
+  }
+}
+----
+
+The root object can contain the attributes listed in the following table:
+
+[cols="1,1,4"]
+|===
+| Name | Type | Purpose
+
+| `artifacts`
+| Object
+| The default artifact rules.
+They apply when no branch rule matches and are inherited by branch rules for artifacts that the branch does not declare itself.
+
+| `branches`
+| Object
+| Branch rules, keyed by branch or project-version pattern.
+Branch-level artifact rules take precedence over default artifact rules.
+|===
+
+== Artifact Rules
+
+Each entry in an `artifacts` object maps an artifact pattern to a rule.
+The pattern matches Maven-style coordinates and supports `*` wildcards.
+
+For example, `org.springframework:*` matches every artifact in the `org.springframework` group, `spring-*` matches artifacts by name across all groups, and `*` matches all artifacts.
+Both `:` and `/` are accepted as separators between group and artifact.
+
+The rule value is either a generation string or an object.
+The string form is a shortcut for an object that declares only a generation:
+
+[source,json]
+----
+"org.junit:*": "5.13"
+----
+
+The object form can contain the attributes listed in the following table:
+
+[cols="1,1,4"]
+|===
+| Name | Type | Purpose
+
+| `name`
+| String
+| A display name to use in inspection messages instead of the artifact pattern.
+Optional.
+
+| `generation`
+| String
+| The required generation.
+Optional in object form.
+When omitted, every version is accepted, equivalent to `*`.
+|===
+
+When several patterns match the same artifact, the most specific rule wins.
+An exact `group:artifact` pair wins over an exact artifact name, followed by an artifact wildcard, a `group:artifact` pattern with wildcards, and finally the `*` catch-all.
+
+== Generations
+
+A generation is a project development line expressed as a literal version prefix.
+Supported inputs include major lines such as `6`, minor lines such as `6.0` or `6.0.x`, and exact versions such as `6.0.1`.
+
+A trailing `.x` is equivalent to omitting it.
+The value `*` accepts any version.
+
+A version satisfies a generation when it is equal to the prefix or starts with the prefix followed by a dot.
+
+== Branch Attributes
+
+Each key in the `branches` object is a pattern that supports `*` wildcards.
+The pattern is matched against the current Git branch name first.
+If no branch pattern matches the current branch, the pattern is matched against the project version.
+
+A pattern such as `2.*.x` can therefore match both maintenance branches and projects whose version belongs to that line.
+When several patterns match, the most specific pattern wins.
+
+Each branch object can contain the attributes listed in the following table:
+
+[cols="1,1,4"]
+|===
+| Name | Type | Purpose
+
+| `upgrades`
+| Array
+| The upgrade strategies permitted on matching branches.
+When omitted, all strategies are permitted.
+
+| `artifacts`
+| Object
+| Artifact rules for matching branches, using the same format as the top-level `artifacts` object.
+|===
+
+Branch-level artifact rules take precedence over top-level artifact rules.
+An artifact without a matching branch-level rule inherits the default artifact rule, if any.
+Inherited rules remain subject to the branch's `upgrades` limits.
+
+== Upgrade Strategies
+
+The `upgrades` array accepts the values listed in the following table.
+Values are matched case-insensitively.
+Unknown values are ignored.
+
+[cols="1,4"]
+|===
+| Value | Purpose
+
+| `patch`
+| The newest GA release within the same major and minor line.
+
+| `minor`
+| The newest GA release with the same major version and a higher minor version.
+
+| `major`
+| The newest GA release with a higher major version.
+
+| `latest`
+| The newest GA release, regardless of version boundaries.
+
+| `preview`
+| The newest preview release, such as a milestone or release candidate, that is newer than the current version.
+
+| `release`
+| The GA release that finalizes a snapshot or preview version.
+For example, `3.9.6-M1` resolves to `3.9.6`.
+|===
+
+== Lenient Parsing
+
+Parsing is lenient.
+An artifact or branch entry that cannot be interpreted, such as a malformed generation, is logged and skipped rather than failing the whole descriptor.
+Unknown upgrade values are ignored.
+A partially valid descriptor therefore still contributes the rules it can express.
+
+A descriptor whose top-level value is not a JSON object yields no rules.
+
+== Editor Support
+
+The plugin registers a JSON schema for files named `dependencyfile.json`.
+The editor therefore validates the descriptor and offers completion for attributes, generations, and upgrade strategies.
+No manual schema mapping is required.
