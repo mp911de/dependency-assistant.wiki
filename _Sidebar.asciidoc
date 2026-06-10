@@ -6,6 +6,8 @@ link:Version-syntax-support[**Version Syntax**]
 
 link:Understanding-Upgrade-suggestions[**Understanding Upgrade suggestions**]
 
+link:Dependency-Rules[**Dependency Rules**]
+
 == Release Notes
 
 link:Dependency-Assistant-0.5-Release-Notes[**0.5 (preview)**]
