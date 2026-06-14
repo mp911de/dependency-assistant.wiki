@@ -1,3 +1,5 @@
+= Dependency Rules Format
+
 Dependency rules are declared in a `dependencyfile.json` descriptor.
 The plugin locates the descriptor through an ordered lookup:
 
@@ -11,10 +13,10 @@ For trusted projects only, the lookup also includes:
 
 The first descriptor found is used.
 
-NOTE: The presence of `dependencyfile.json` enables (semantic) version-based upgrade suggestions in addition to the rules declared in the descriptor.
-You can therefore place an otherwise empty `dependencyfile.json` in the project root to enable upgrade suggestions.
-Patch, or service-release, upgrades are suggested when the project version itself is a service release, such as `x.y.1`.
-Minor upgrades are suggested only when the project version itself is a minor version, such as `x.1.0`.
+NOTE: When a `dependencyfile.json` is present, the plugin derives semantic-version-based upgrade suggestions from the project version in addition to the rules declared in the descriptor.
+You can therefore place an otherwise empty `dependencyfile.json` in the project root to enable these suggestions.
+When the project version is a service release, that is, a three-segment version with a non-zero patch segment such as `x.y.1`, only patch and release upgrades are suggested; otherwise all upgrade strategies are permitted.
+The `semver` attribute described below controls this derivation.
 
 The descriptor uses a JSON format with rules declared under `artifacts` or `branches`, as shown in the following example:
 
@@ -43,6 +45,12 @@ The root object can contain the attributes listed in the following table:
 |===
 | Name | Type | Purpose
 
+| `semver`
+| Boolean
+| Controls whether semantic-version-based upgrade-strategy limits are derived from the project version.
+`true` enables the derivation, `false` disables it so that all upgrade strategies are permitted, and omitting the attribute infers it from the project version (the default when a descriptor is present).
+Optional.
+
 | `artifacts`
 | Object
 | The default artifact rules.
@@ -62,12 +70,13 @@ The pattern matches Maven-style coordinates and supports `*` wildcards.
 For example, `org.springframework:*` matches every artifact in the `org.springframework` group, `spring-*` matches artifacts by name across all groups, and `*` matches all artifacts.
 Both `:` and `/` are accepted as separators between group and artifact.
 
-The rule value is either a generation string or an object.
-The string form is a shortcut for an object that declares only a generation:
+The rule value is a generation string, an array of generations, or an object.
+The string form is a shortcut for an object that declares a single generation, and the array form lists the permitted generations:
 
 [source,json]
 ----
 "org.junit:*": "5.13"
+"org.springframework:*": ["6.5.x", "7.0.x"]
 ----
 
 The object form can contain the attributes listed in the following table:
@@ -82,10 +91,10 @@ The object form can contain the attributes listed in the following table:
 Optional.
 
 | `generation`
-| String
-| The required generation.
-Optional in object form.
-When omitted, every version is accepted, equivalent to `*`.
+| String or Array
+| The permitted generation, or an array of permitted generations.
+Optional in the default `artifacts` rules: an object with only a `name` and no `generation` is unconstrained and accepts every version, equivalent to `*`.
+Required in branch artifact rules.
 |===
 
 When several patterns match the same artifact, the most specific rule wins.
@@ -100,6 +109,9 @@ A trailing `.x` is equivalent to omitting it.
 The value `*` accepts any version.
 
 A version satisfies a generation when it is equal to the prefix or starts with the prefix followed by a dot.
+
+A generation array lists several development lines, such as `["6.5.x", "7.0.x"]`, and a version matches when it satisfies any listed generation.
+The `*` wildcard is not allowed inside an array; list concrete generations instead.
 
 == Branch Attributes
 
@@ -119,11 +131,11 @@ Each branch object can contain the attributes listed in the following table:
 | `upgrades`
 | Array
 | The upgrade strategies permitted on matching branches.
-When omitted, all strategies are permitted.
+When omitted or empty, all strategies are permitted.
 
 | `artifacts`
 | Object
-| Artifact rules for matching branches, using the same format as the top-level `artifacts` object.
+| Artifact rules for matching branches, using the same format as the top-level `artifacts` object, except that the object form requires a `generation`.
 |===
 
 Branch-level artifact rules take precedence over top-level artifact rules.
@@ -163,8 +175,9 @@ For example, `3.9.6-M1` resolves to `3.9.6`.
 == Lenient Parsing
 
 Parsing is lenient.
-An artifact or branch entry that cannot be interpreted, such as a malformed generation, is logged and skipped rather than failing the whole descriptor.
-Unknown upgrade values are ignored.
+An artifact or branch entry that cannot be interpreted is logged and skipped rather than failing the whole descriptor.
+Generations are salvaged entry by entry: an invalid generation is dropped, and a rule whose generations all fail to parse stays present but unconstrained rather than being removed.
+Unknown upgrade values and a non-boolean `semver` value are ignored.
 A partially valid descriptor therefore still contributes the rules it can express.
 
 A descriptor whose top-level value is not a JSON object yields no rules.
