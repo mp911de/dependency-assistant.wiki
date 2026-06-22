@@ -13,7 +13,9 @@ For trusted projects only, the lookup also includes:
 
 The first descriptor found is used.
 
-NOTE: When a `dependencyfile.json` is present, the plugin derives semantic-version-based upgrade suggestions from the project version in addition to the rules declared in the descriptor.
+NOTE: Pure plugin dependencies are exempt from dependency rules as plugins have an orthogonal dependency relationship in contrast to regular dependency management.
+
+NOTE: When a `dependencyfile.json` is present, upgrade suggestion derive semantic-version-based candidates from the project version in addition to the rules declared in the descriptor.
 You can therefore place an otherwise empty `dependencyfile.json` in the project root to enable these suggestions.
 When the project version is a service release, that is, a three-segment version with a non-zero patch segment such as `x.y.1`, only patch and release upgrades are suggested; otherwise all upgrade strategies are permitted.
 The `semver` attribute described below controls this derivation.
