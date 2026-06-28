@@ -29,8 +29,9 @@ build.gradle.kts
 settings.gradle
 settings.gradle.kts
 gradle.properties
-gradle/libs.versions.toml
+gradle/libs.versions.toml and other *.versions.toml catalogs
 .github/workflows/*.yml
+action.yml / action.yaml
 package.json
 antora-playbook.yml
 gradle/wrapper/gradle-wrapper.properties
@@ -67,7 +68,7 @@ spring = "6.2.5"
 spring-core = { module = "org.springframework:spring-core", version.ref = "spring" }
 ----
 
-Gradle rich versions, version ranges, map-style declarations, and multiple TOML catalogs are handled for the common cases.
+Gradle rich versions, version ranges, map-style declarations, and multiple TOML catalogs are handled in common cases.
 
 === GitHub Actions Support
 
@@ -85,8 +86,9 @@ Completion, highlighting, and update actions are available when the workflow dec
 
 === NPM Support
 
-`package.json` dependencies are now scanned and resolved against npmjs.
-Semver expressions and Git references are supported.
+`package.json` dependencies and devDependencies are now scanned and resolved against the npm registry.
+A practical subset of semver expressions and Git references is supported, including caret and tilde ranges, common comparator ranges, aliases, Git URLs, and GitHub shorthand.
+Dynamic or non-registry forms such as `latest`, `*`, `file:`, `link:`, and `workspace:` are not updated.
 
 [source,json]
 ----
@@ -102,16 +104,17 @@ Semver expressions and Git references are supported.
 
 === Antora Support
 
-Antora playbooks are now scanned for content source declarations.
-Bundle URLs and branch references participate in completion, highlighting, and update support where the declaration is understood.
+Antora playbooks are now scanned for UI bundle URLs.
+Bundle versions participate in completion, highlighting, and update support where the URL shape is understood.
 
 [source,yaml]
 ----
-content:
-  sources:
-    - url: https://github.com/example/project-docs.git
-      branches: v1.0.0
+ui:
+  bundle:
+    url: https://github.com/example/docs-ui/releases/download/v1.0.0/ui-bundle.zip
 ----
+
+Antora content source branch references are not upgraded by this support.
 
 === Maven Improvements
 
@@ -146,6 +149,16 @@ Wrapper inspections also flag plaintext credentials in URLs.
 
 Dependency Assistant now tracks release metadata age and reports when cached data is missing or stale.
 The refresh action can be used without starting a full update flow.
+
+=== Dependency Rules and Drift
+
+`dependencyfile.json` descriptors can constrain dependencies to generations, restrict regular upgrade strategies, and group related upgrade rows by a named rule.
+The plugin also reports dependency rule violations and version or declaration drift.
+
+=== Vulnerability Information
+
+When JetBrains Package Checker is available, Dependency Assistant can show vulnerability information for Maven and npm packages.
+If the current version is vulnerable and a newer checked version is clean, the upgrade suggestions can include a Safe Version target.
 
 === Fixes
 

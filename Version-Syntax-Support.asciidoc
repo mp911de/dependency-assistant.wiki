@@ -1,9 +1,10 @@
 Dependency Assistant needs a concrete version before it can compare releases and offer updates.
 
-The shared version model covers roughly 80 to 90 percent of commonly used dependency version schemes.
-This includes numeric releases, SemVer-like, pre-releases, milestones and service releases, snapshots, `v`-prefixed tags, and named release trains.
+The shared version model covers the release shapes that Dependency Assistant can compare across supported integrations.
+This includes numeric releases, SemVer-like versions, pre-releases, milestones, service releases, snapshots, `v`-prefixed tags, named release trains, and opaque Git refs.
 
-The model is intentionally narrower than each package manager. Format-specific parsers may preserve Gradle or npm syntax around a concrete version, but release comparison is based on the parsed version anchor.
+The model is intentionally narrower than each package manager.
+Format-specific parsers may preserve Gradle or npm syntax around a concrete version, but release comparison is based on the parsed version anchor.
 
 == Numeric versions
 
@@ -75,6 +76,10 @@ Service releases sort after the matching release.
 
 Unknown qualifiers can still parse. They are compared as generic qualifier text and may not be classified as preview, release candidate, snapshot, release, or service release.
 
+The grammar above shows the common shape.
+The parser also accepts some numeric-prefixed strings through a generic qualifier fallback.
+Those strings are handled best-effort and should not be read as full Maven `ComparableVersion` support.
+
 == Build metadata
 
 Build metadata after `+` is accepted on semantic versions:
@@ -135,11 +140,13 @@ The suffix uses the same qualifier handling as semantic versions.
 Release trains compare within the same train by suffix.
 Different train names are ordered lexically, not by a project release calendar.
 
+== Git refs
+
+GitHub Actions and npm Git dependencies can carry refs that are not concrete release versions.
+Branch names, tags without numeric content, and bare commit SHAs are preserved as opaque Git refs.
+They can be displayed and rewritten when the surrounding integration supports that form, but they do not participate in normal numeric or release-train ordering.
+
 == Limitations
-
-Dependency Assistant does not implement the full Maven `ComparableVersion` grammar, the full npm SemVer range grammar, Gradle dynamic version resolution, Debian or RPM epoch and tilde semantics, or calendar-version semantics.
-
-Branch names, bare commit SHAs, channel names, and tags without numeric content are not artifact versions unless a resolver maps them to a concrete version.
 
 Some unusual strings can parse through the generic qualifier fallback.
 In that case, ordering is best-effort and based on the shared qualifier rules, not on ecosystem-specific rules.

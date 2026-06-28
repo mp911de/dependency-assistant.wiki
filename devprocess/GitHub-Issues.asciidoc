@@ -2,16 +2,15 @@ Dependency Assistant uses GitHub for tracking issues and pull requests.
 
 == Issue Titles
 
-Issue titles are very important since they are used when release notes are generated.
-We try to use a consistent style for issue titles.
-The form that an issue title should take depends on the type of issue.
+Issue titles are used when release notes are generated, so they should describe the user-visible change or problem clearly.
+The preferred title form depends on the type of issue.
 The following guidelines apply to both issues and pull requests.
-If necessary, the title of an issue or pull request should be updated to meet these guidelines as part of working on it.
+If necessary, update the title while working on the issue or pull request.
 
 === Bugs including regressions and blockers
 
 The title should describe the problem, rather than the solution.
-This will hopefully make it easier for a user to find an issue when they're looking to see if their problem has already been fixed or reported.
+This makes it easier for users to find an issue when they check whether a problem has already been reported or fixed.
 
 === Enhancements
 
@@ -23,7 +22,7 @@ The title should describe the project and the new version, for example "Upgrade 
 
 === Tasks
 
-Tasks are less important as they're internal.
+Tasks usually describe internal work.
 The title should describe the work that needs to be done.
 
 === Questions
@@ -31,21 +30,20 @@ The title should describe the work that needs to be done.
 If questions arrive, add the `for: stackoverflow` label and close the issue with the following comment:
 
 ----
-Thanks for getting in touch, but it feels like this is a question that would be better suited to [Stack Overflow](https://stackoverflow.com/). As mentioned in [the guidelines for contributing](https://github.com/mp911de/dependency-assistant/blob/main/CONTRIBUTING.adoc#using-github-issues), we prefer to use GitHub issues only for bugs and enhancements. Feel free to update this issue with a link to the re-posted question (so that
-other people can find it) or add some more details if you feel this is a genuine bug.
+Thanks for getting in touch. This question is better suited to [Stack Overflow](https://stackoverflow.com/). As mentioned in [the guidelines for contributing](https://github.com/mp911de/dependency-assistant/blob/main/CONTRIBUTING.adoc#using-github-issues), we use GitHub issues for bugs and enhancements. Feel free to update this issue with a link to the re-posted question so that
+other people can find it, or add more details if this is a bug.
 ----
 
 === Editing Issues
 
-We often edit issues for users to improve them.
-This is worthwhile, even if the issue is being closed.
+Maintainers may edit issues to make reports easier to read and triage.
+This is useful even when the issue is being closed.
 
-Edits might be for for grammar or spelling (we have many non-native English speakers in our community).
-We also often need to improve markup.
+Edits may correct grammar, spelling, or markup.
 For such edits, the following comment can be added:
 
 ----
-I've edited your comment to improve the formatting. You might want to check out this [Mastering Markdown guide](https://guides.github.com/features/mastering-markdown/) for future reference.
+I've edited your comment to improve the formatting. The [Mastering Markdown guide](https://guides.github.com/features/mastering-markdown/) may be useful for future reports.
 ----
 
 === Labels
@@ -83,4 +81,4 @@ Our labels are divided into four categories:
 
 ==== Functional Area
 
-`in: …` indicates what chunk of work the issue/PR is related to and help grouping/prioritization of issues. Every feature release tends to have a different set of themes.
+`in: …` indicates which part of the codebase the issue or pull request affects and helps with grouping and prioritization. Every feature release tends to have a different set of themes.

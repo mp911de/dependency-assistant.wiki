@@ -13,10 +13,10 @@ For trusted projects only, the lookup also includes:
 
 The first descriptor found is used.
 
-NOTE: Pure plugin dependencies are exempt from dependency rules as plugins have an orthogonal dependency relationship in contrast to regular dependency management.
+NOTE: Pure plugin dependencies are not subject to inferred semantic-version upgrade limits, because plugin dependency relationships are separate from regular dependency management. Explicit names, generations, and `upgrades` limits still apply.
 
-NOTE: When a `dependencyfile.json` is present, upgrade suggestion derive semantic-version-based candidates from the project version in addition to the rules declared in the descriptor.
-You can therefore place an otherwise empty `dependencyfile.json` in the project root to enable these suggestions.
+NOTE: When a `dependencyfile.json` is present, upgrade suggestions can derive semantic-version-based strategy limits from the project version in addition to the rules declared in the descriptor.
+Basic newer-version suggestions do not require a descriptor.
 When the project version is a service release, that is, a three-segment version with a non-zero patch segment such as `x.y.1`, only patch and release upgrades are suggested; otherwise all upgrade strategies are permitted.
 The `semver` attribute described below controls this derivation.
 
@@ -95,8 +95,8 @@ Optional.
 | `generation`
 | String or Array
 | The permitted generation, or an array of permitted generations.
-Optional in the default `artifacts` rules: an object with only a `name` and no `generation` is unconstrained and accepts every version, equivalent to `*`.
-Required in branch artifact rules.
+Optional.
+An object with only a `name` and no `generation` is unconstrained and accepts every version, equivalent to `*`.
 |===
 
 When several patterns match the same artifact, the most specific rule wins.
@@ -113,13 +113,14 @@ The value `*` accepts any version.
 A version satisfies a generation when it is equal to the prefix or starts with the prefix followed by a dot.
 
 A generation array lists several development lines, such as `["6.5.x", "7.0.x"]`, and a version matches when it satisfies any listed generation.
-The `*` wildcard is not allowed inside an array; list concrete generations instead.
+If an array contains `*`, the rule is unconstrained.
 
 == Branch Attributes
 
 Each key in the `branches` object is a pattern that supports `*` wildcards.
 The pattern is matched against the current Git branch name first.
 If no branch pattern matches the current branch, the pattern is matched against the project version.
+For prefixed project versions, matching checks both the displayed version and the unwrapped inner version, so `v2.1.0` can match `v2.*` and `2.*`.
 
 A pattern such as `2.*.x` can therefore match both maintenance branches and projects whose version belongs to that line.
 When several patterns match, the most specific pattern wins.
@@ -137,7 +138,7 @@ When omitted or empty, all strategies are permitted.
 
 | `artifacts`
 | Object
-| Artifact rules for matching branches, using the same format as the top-level `artifacts` object, except that the object form requires a `generation`.
+| Artifact rules for matching branches, using the same format as the top-level `artifacts` object.
 |===
 
 Branch-level artifact rules take precedence over top-level artifact rules.
