@@ -160,6 +160,10 @@ The plugin also reports dependency rule violations and version or declaration dr
 When JetBrains Package Checker is available, Dependency Assistant can show vulnerability information for Maven and npm packages.
 If the current version is vulnerable and a newer checked version is clean, the upgrade suggestions can include a Safe Version target.
 
+=== Upgrade Plan
+
+Upgrade Plan lets you select and stage dependency upgrades. This is useful if you want to prepare your dependency upgrade run without actually applying these yet. A staging area allows to preview the upgrades to be applied. Additionally, you can create dependency upgrade tickets (on GitHub) and perform each dependency upgrade in a separate commit using the ticket reference to create a link between your dependency upgrade and ticket.
+
 === Fixes
 
 This release also includes a number of fixes:
