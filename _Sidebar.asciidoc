@@ -10,7 +10,7 @@ link:Dependency-Rules[**Dependency Rules**]
 
 == Release Notes
 
-link:releasenotes/Dependency-Assistant-0.5-Release-Notes[**0.5 (preview)**]
+link:Dependency-Assistant-0.5-Release-Notes[**0.5**]
 
 == Development Process
 
