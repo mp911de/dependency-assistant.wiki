@@ -6,7 +6,7 @@
 Dependency Assistant 0.5 expands the plugin from Maven-focused dependency updates to several common dependency declaration formats.
 
 No manual migration should be required for existing Maven usage.
-The main visible change is the new menu entry under menu:Tools[Dependency Assistant > Update Dependencies].
+The main visible change is the new menu entry under **Tools** -> **Dependency Assistant** -> **Update Dependencies**.
 
 If you build the plugin from source, use JDK 21.
 
