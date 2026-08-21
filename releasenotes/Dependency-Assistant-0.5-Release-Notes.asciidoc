@@ -8,6 +8,9 @@ Dependency Assistant 0.5 expands the plugin from Maven-focused dependency update
 No manual migration should be required for existing Maven usage.
 The main visible change is the new menu entry under **Tools** -> **Dependency Assistant** -> **Update Dependencies**.
 
+The plugin no longer requires the Java plugin and installs on any IntelliJ-based IDE, such as WebStorm or PyCharm; ecosystem support activates with the corresponding IDE plugins.
+After a plugin update, a notification summarizes what changed since the previously installed version.
+
 If you build the plugin from source, use JDK 21.
 
 == New and Noteworthy
@@ -83,6 +86,7 @@ steps:
 ----
 
 Completion, highlighting, and update actions are available when the workflow declaration can be mapped to a repository and ref.
+An inspection reports `uses:` references pinned to a mutable tag when the commit SHA is already known and offers a quick-fix to pin the SHA.
 
 === NPM Support
 
@@ -131,6 +135,7 @@ Property resolution has been refined, including Maven properties and profile-spe
 ----
 
 Maven repository credentials declared in `settings.xml` can be used when they can be resolved by the active Maven installation.
+Maven mirrors, parent version updates, and reporting plugins are supported as well.
 
 === Wrapper Files
 
@@ -154,11 +159,21 @@ The refresh action can be used without starting a full update flow.
 
 `dependencyfile.json` descriptors can constrain dependencies to generations, restrict regular upgrade strategies, and group related upgrade rows by a named rule.
 The plugin also reports dependency rule violations and version or declaration drift.
+Related upgrades are grouped in the upgrade dialog, either by a named rule or inferred from shared version properties and release history.
 
 === Vulnerability Information
 
 When JetBrains Package Checker is available, Dependency Assistant can show vulnerability information for Maven and npm packages.
 If the current version is vulnerable and a newer checked version is clean, the upgrade suggestions can include a Safe Version target.
+BOMs are resolved to detect vulnerable managed dependencies.
+
+=== Release Notes and Issue Tracker
+
+Intentions open the release notes of the declared version or the issue tracker of a dependency in the browser when project metadata (for example POM or npm registry data) provides them.
+
+=== Dependency Site Search
+
+Dependency Site Search finds all declaration sites of an artifact across the project and lists them in the Usage View, reachable from the upgrade dialog and the Upgrade Plan.
 
 === Upgrade Plan
 
