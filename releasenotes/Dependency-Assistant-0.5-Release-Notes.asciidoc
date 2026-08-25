@@ -6,17 +6,18 @@
 Dependency Assistant 0.5 expands the plugin from Maven-focused dependency updates to several common dependency declaration formats.
 
 No manual migration should be required for existing Maven usage.
-The main visible change is the new menu entry under **Tools** -> **Dependency Assistant** -> **Update Dependencies**.
+The main visible change is the new menu entry under **Tools** -> **Dependency Assistant** -> **Upgrade dependencies…**.
 
 The plugin no longer requires the Java plugin and installs on any IntelliJ-based IDE, such as WebStorm or PyCharm; ecosystem support activates with the corresponding IDE plugins.
 After a plugin update, a notification summarizes what changed since the previously installed version.
 
+The plugin requires IntelliJ IDEA 2025.2 (build 252) or newer.
 If you build the plugin from source, use JDK 21.
 
 == New and Noteworthy
 
 TIP: Dependency Assistant needs release metadata before it can show upgrade suggestions.
-Use **Tools** -> **Dependency Assistant** -> **Refresh Dependency Release Metadata** if the cache is empty or stale.
+Use **Tools** -> **Dependency Assistant** -> **Refresh dependency release metadata** if the cache is empty or stale.
 
 === Additional Dependency Files
 

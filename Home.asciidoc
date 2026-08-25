@@ -9,7 +9,7 @@ See https://github.com/mp911de/dependency-assistant[github.com/mp911de/dependenc
 
 Dependency Assistant 0.5 is the actively developed version.
 
-The plugin targets IntelliJ IDEA 2025.3 and requires JDK 21 for building from source.
+The plugin requires IntelliJ IDEA 2025.2 (build 252) or newer, installs on any IntelliJ-based IDE, and requires JDK 21 for building from source.
 
 == Release Notes
 
