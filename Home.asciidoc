@@ -7,7 +7,7 @@ See https://github.com/mp911de/dependency-assistant[github.com/mp911de/dependenc
 
 == Supported Versions
 
-Dependency Assistant 0.5 is the actively developed version.
+Dependency Assistant started with version number 0.5 for quite a while and now, 1.0 marks the initial release.
 
 The plugin requires IntelliJ IDEA 2025.2 (build 252) or newer, installs on any IntelliJ-based IDE, and requires JDK 21 for building from source.
 
@@ -15,4 +15,5 @@ The plugin requires IntelliJ IDEA 2025.2 (build 252) or newer, installs on any I
 
 See the following release notes for upgrade instructions and _new and noteworthy_ features:
 
+* link:Dependency-Assistant-1.0-Release-Notes[1.0.0]
 * link:Dependency-Assistant-0.5-Release-Notes[0.5.0]
