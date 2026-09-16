@@ -9,7 +9,8 @@ It consolidates the 0.5 milestone and release candidate builds and expands the p
 No manual migration should be required for existing Maven usage.
 The main visible change is the new menu entry under **Tools** -> **Dependency Assistant** -> **Upgrade dependencies…**.
 
-The plugin no longer requires the Java plugin and installs on any IntelliJ-based IDE, such as WebStorm or PyCharm; ecosystem support activates with the corresponding IDE plugins.
+The plugin no longer requires the Java plugin and installs on any IntelliJ-based IDE, such as WebStorm or PyCharm.
+Ecosystem support activates with the corresponding IDE plugins.
 After a plugin update, a notification summarizes what changed since the previously installed version.
 
 The plugin requires IntelliJ IDEA 2025.2 (build 252) or newer.
@@ -208,12 +209,12 @@ This release also includes a number of fixes:
 * GitHub account resolution now observes IntelliJ trusted-project checks.
 * Schemed package specifiers are no longer accepted as Git shorthand.
 * Plugin validation and resource bundle issues have been addressed.
-* Project state no longer goes stale after build files are removed or renamed; Maven and Gradle project contexts are cached.
+* Project state no longer goes stale after build files are removed or renamed. Maven and Gradle project contexts are cached.
 * Git versions are restored as expected when an Upgrade Plan is loaded.
-* npm Git dependency updates and version expression handling have been improved; registry responses are parsed down to what is needed, with a fallback for oversized responses.
+* npm Git dependency updates and version expression handling have been improved. Registry responses are parsed down to what is needed, with a fallback for oversized responses.
 * Antora dependency highlighting, version handling, and updates have been fixed, along with refined playbook detection.
 * Upgrades applied from the documentation panel now use the correct version identifiers.
-* Cancellation is handled consistently across services; parallel background work runs in virtual-thread task scopes.
+* Cancellation is handled consistently across services. Parallel background work runs in virtual-thread task scopes.
 
 === Dependency Upgrades
 
